@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlamitertech — Meu Cofre de Links e PDFs</title>
+  <!-- Ícone da aba do navegador (coloque o arquivo icone-miter.png na mesma pasta do index.html) -->
+  <link rel="icon" type="image/png" href="icone-miter.png" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: #0f172a;
+      --card-hover: #16223b;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Cabeçalho */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(135deg, #0f172a 0%, #091e3a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background-color: #000;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand h1 span {
+      color: var(--primary);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .backup-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(14, 165, 233, 0.15);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Formulário */
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      padding: 10px;
+      border: 1px solid transparent;
+    }
+
+    .tab-btn.active {
+      background: rgba(14, 165, 233, 0.15);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #070d19;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    /* Filtros e Busca */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Lista de Itens */
+    .items-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .item-card:hover {
+      border-color: #334155;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge-link { background: rgba(14, 165, 233, 0.15); color: #38bdf8; }
+    .badge-pdf  { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
+    .badge-nota { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+
+    .item-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .item-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 8px;
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .item-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      shrink: 0;
+    }
+
+    .btn-open {
+      background: rgba(14, 165, 233, 0.15);
+      color: var(--primary);
+      padding: 7px 12px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .btn-open:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-del {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--danger);
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-del:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="icone-miter.png" alt="Ícone Carlamitertech" onerror="this.style.display='none'" />
+        <div>
+          <h1>Carlamiter<span>tech</span></h1>
+          <p>Cofre Pessoal de Links, PDFs e Anotações</p>
+        </div>
+      </div>
+      <div class="backup-actions">
+        <button class="btn-outline" onclick="exportarDados()">Exportar Backup</button>
+        <button class="btn-outline" onclick="document.getElementById('importFile').click()">Importar</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarDados(event)" />
+      </div>
+    </header>
+
+    <!-- Formulário de Adição -->
+    <div class="form-card">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" onclick="mudarTipo('link', this)">🔗 Salvar Link</button>
+        <button type="button" class="tab-btn" onclick="mudarTipo('pdf', this)">📄 Referência PDF</button>
+        <button type="button" class="tab-btn" onclick="mudarTipo('nota', this)">📝 Anotação</button>
+      </div>
+
+      <form id="itemForm" onsubmit="salvarItem(event)">
+        <div class="field">
+          <label id="lblTitulo">Título do Link</label>
+          <input type="text" id="titulo" placeholder="Ex: Curso de Programação / Documento Importante" required />
+        </div>
+
+        <div class="field" id="campoUrl">
+          <label id="lblUrl">Endereço (URL)</label>
+          <input type="url" id="url" placeholder="https://..." />
+        </div>
+
+        <div class="field" id="campoPdf" style="display:none">
+          <label>Selecionar arquivo PDF do aparelho (para registrar nome e tamanho) ou cole o link na nuvem acima</label>
+          <input type="file" id="arquivoPdf" accept="application/pdf" onchange="preencherDadosPdf(event)" />
+        </div>
+
+        <div class="field">
+          <label>Observações / Detalhes (Opcional)</label>
+          <textarea id="descricao" placeholder="Escreva anotações, página onde parou ou detalhes importantes..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">+ Salvar no Cofre</button>
+      </form>
+    </div>
+
+    <!-- Busca e Filtros -->
+    <div class="toolbar">
+      <input type="text" id="busca" placeholder="Pesquisar por título ou anotação..." oninput="renderizar()" />
+      <div class="filter-pills">
+        <button class="pill active" onclick="filtrar('todos', this)">Todos</button>
+        <button class="pill" onclick="filtrar('link', this)">Links</button>
+        <button class="pill" onclick="filtrar('pdf', this)">PDFs</button>
+        <button class="pill" onclick="filtrar('nota', this)">Notas</button>
+      </div>
+    </div>
+
+    <!-- Lista -->
+    <div id="lista" class="items-grid"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'carlamitertech_cofre_v1';
+    let itens = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let tipoAtual = 'link';
+    let filtroAtual = 'todos';
+
+    function mudarTipo(tipo, btn) {
+      tipoAtual = tipo;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const campoUrl = document.getElementById('campoUrl');
+      const campoPdf = document.getElementById('campoPdf');
+      const lblTitulo = document.getElementById('lblTitulo');
+      const lblUrl = document.getElementById('lblUrl');
+      const inputUrl = document.getElementById('url');
+
+      if (tipo === 'link') {
+        lblTitulo.textContent = 'Título do Link';
+        lblUrl.textContent = 'Endereço (URL)';
+        inputUrl.placeholder = 'https://...';
+        campoUrl.style.display = 'block';
+        campoPdf.style.display = 'none';
+      } else if (tipo === 'pdf') {
+        lblTitulo.textContent = 'Nome do Documento PDF';
+        lblUrl.textContent = 'Link do PDF na Nuvem (Google Drive / OneDrive - Opcional)';
+        inputUrl.placeholder = 'https://drive.google.com/...';
+        campoUrl.style.display = 'block';
+        campoPdf.style.display = 'block';
+      } else {
+        lblTitulo.textContent = 'Título da Anotação';
+        campoUrl.style.display = 'none';
+        campoPdf.style.display = 'none';
+      }
+    }
+
+    function preencherDadosPdf(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const tituloInput = document.getElementById('titulo');
+      const descInput = document.getElementById('descricao');
+      if (!tituloInput.value) {
+        tituloInput.value = file.name.replace(/\.pdf$/i, '');
+      }
+      const tamanhoMB = (file.size / (1024 * 1024)).toFixed(2);
+      const infoArquivo = `Arquivo local: ${file.name} (${tamanhoMB} MB)`;
+      descInput.value = descInput.value ? `${infoArquivo}\n${descInput.value}` : infoArquivo;
+    }
+
+    function salvarItem(e) {
+      e.preventDefault();
+      const titulo = document.getElementById('titulo').value.trim();
+      const url = document.getElementById('url').value.trim();
+      const descricao = document.getElementById('descricao').value.trim();
+
+      if (!titulo) return;
+
+      const novoItem = {
+        id: Date.now(),
+        tipo: tipoAtual,
+        titulo,
+        url: tipoAtual !== 'nota' ? url : '',
+        descricao,
+        data: new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+      };
+
+      itens.unshift(novoItem);
+      persistir();
+      e.target.reset();
+      renderizar();
+    }
+
+    function excluirItem(id) {
+      if (!confirm('Deseja realmente remover este item?')) return;
+      itens = itens.filter(item => item.id !== id);
+      persistir();
+      renderizar();
+    }
+
+    function persistir() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(itens));
+    }
+
+    function filtrar(categoria, btn) {
+      filtroAtual = categoria;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderizar();
+    }
+
+    function renderizar() {
+      const lista = document.getElementById('lista');
+      const termo = document.getElementById('busca').value.toLowerCase();
+
+      const filtrados = itens.filter(item => {
+        const bateCategoria = filtroAtual === 'todos' || item.tipo === filtroAtual;
+        const bateTexto = item.titulo.toLowerCase().includes(termo) || item.descricao.toLowerCase().includes(termo);
+        return bateCategoria && bateTexto;
+      });
+
+      if (filtrados.length === 0) {
+        lista.innerHTML = `<div class="empty">Nenhum item encontrado. Adicione seu primeiro link, PDF ou anotação acima!</div>`;
+        return;
+      }
+
+      lista.innerHTML = filtrados.map(item => {
+        const badgeClass = item.tipo === 'link' ? 'badge-link' : item.tipo === 'pdf' ? 'badge-pdf' : 'badge-nota';
+        const badgeNome = item.tipo === 'link' ? 'Link' : item.tipo === 'pdf' ? 'PDF' : 'Anotação';
+        const botaoAbrir = item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-open">Abrir ↗</a>` : '';
+
+        return `
+          <div class="item-card">
+            <div>
+              <span class="badge ${badgeClass}">${badgeNome}</span>
+              <div class="item-title">${escaparHtml(item.titulo)}</div>
+              ${item.descricao ? `<div class="item-desc">${escaparHtml(item.descricao)}</div>` : ''}
+              <div class="item-meta">Salvo em ${item.data}</div>
+            </div>
+            <div class="item-actions">
+              ${botaoAbrir}
+              <button class="btn-del" onclick="excluirItem(${item.id})">Excluir</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escaparHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function exportarDados() {
+      const blob = new Blob([JSON.stringify(itens, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'backup-carlamitertech.json';
+      a.click();
+    }
+
+    function importarDados(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const dados = JSON.parse(e.target.result);
+          if (Array.isArray(dados)) {
+            itens = dados;
+            persistir();
+            renderizar();
+            alert('Backup restaurado com sucesso!');
+          }
+        } catch {
+          alert('Arquivo inválido.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    renderizar();
+  </script>
+</body>
+</html>
