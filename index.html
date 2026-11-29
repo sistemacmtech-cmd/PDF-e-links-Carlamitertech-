@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carlamitertech — Meu Cofre de Links e PDFs</title>
-  <!-- Ícone da aba do navegador (coloque o arquivo icone-miter.png na mesma pasta do index.html) -->
+  <title>Carlamitertech — Nuvem Pessoal estilo Trello</title>
   <link rel="icon" type="image/png" href="icone-miter.png" />
   <style>
     :root {
       --bg: #070d19;
-      --card: #0f172a;
-      --card-hover: #16223b;
+      --surface: #0f172a;
+      --column-bg: #111c33;
+      --card-bg: #182644;
       --primary: #0ea5e9;
-      --primary-dark: #0284c7;
+      --primary-hover: #0284c7;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: #1e293b;
@@ -24,134 +24,59 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 16px 60px;
     }
 
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    /* Cabeçalho */
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: linear-gradient(135deg, #0f172a 0%, #091e3a 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 22px;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-    }
-
-    .brand {
+    /* TELA DE LOGIN */
+    #authScreen {
       display: flex;
       align-items: center;
-      gap: 14px;
-    }
-
-    .brand img {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 2px solid var(--primary);
-      background-color: #000;
-    }
-
-    .brand h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .brand h1 span {
-      color: var(--primary);
-    }
-
-    .brand p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .backup-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.2s ease;
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-    }
-
-    .btn-outline:hover {
-      background: rgba(14, 165, 233, 0.15);
-      border-color: var(--primary);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      padding: 12px 20px;
-      width: 100%;
-      font-size: 1rem;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    /* Formulário */
-    .form-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      justify-content: center;
+      min-height: 100vh;
       padding: 20px;
-      margin-bottom: 24px;
     }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
+    .auth-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 26px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      text-align: center;
     }
 
-    .tab-btn {
-      background: rgba(255, 255, 255, 0.04);
+    .auth-box img {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      border: 2px solid var(--primary);
+      margin-bottom: 14px;
+      object-fit: cover;
+    }
+
+    .auth-box h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .auth-box h1 span { color: var(--primary); }
+
+    .auth-box p {
       color: var(--muted);
-      padding: 10px;
-      border: 1px solid transparent;
-    }
-
-    .tab-btn.active {
-      background: rgba(14, 165, 233, 0.15);
-      color: var(--primary);
-      border-color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
     }
 
     .field {
+      text-align: left;
       margin-bottom: 14px;
     }
 
@@ -162,9 +87,9 @@
       margin-bottom: 6px;
     }
 
-    input, textarea {
+    input, textarea, select {
       width: 100%;
-      background: #070d19;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 11px 14px;
@@ -173,374 +98,605 @@
       outline: none;
     }
 
-    input:focus, textarea:focus {
+    input:focus, textarea:focus, select:focus {
       border-color: var(--primary);
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 85px;
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: 0.2s;
     }
 
-    /* Filtros e Busca */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .toolbar input {
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .filter-pills {
-      display: flex;
-      gap: 6px;
-    }
-
-    .pill {
-      padding: 8px 14px;
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.85rem;
-    }
-
-    .pill.active {
+    .btn-primary {
       background: var(--primary);
       color: #fff;
-      border-color: var(--primary);
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      margin-top: 6px;
     }
 
-    /* Lista de Itens */
-    .items-grid {
-      display: grid;
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .auth-toggle {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .auth-toggle a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--primary);
+    }
+
+    /* TELA PRINCIPAL (ESTILO TRELLO) */
+    #appScreen {
+      display: none;
+      padding: 16px;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 12px;
     }
 
-    .item-card {
-      background: var(--card);
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid var(--primary);
+      object-fit: cover;
+    }
+
+    .brand h2 { font-size: 1.2rem; }
+    .brand h2 span { color: var(--primary); }
+    .brand small { color: var(--muted); font-size: 0.8rem; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--danger);
+      padding: 9px 14px;
+      font-size: 0.88rem;
+    }
+
+    /* COLUNAS TRELLO */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .column {
+      background: var(--column-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
+    }
+
+    .col-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      transition: border-color 0.2s;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .item-card:hover {
-      border-color: #334155;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
+    .col-title {
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 6px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .badge-link { background: rgba(14, 165, 233, 0.15); color: #38bdf8; }
-    .badge-pdf  { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
-    .badge-nota { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .count {
+      background: var(--surface);
+      color: var(--primary);
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
 
-    .item-title {
-      font-size: 1.05rem;
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 60px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 13px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .card-title {
       font-weight: 600;
-      margin-bottom: 4px;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
       word-break: break-word;
     }
 
-    .item-desc {
-      font-size: 0.9rem;
+    .card-desc {
+      font-size: 0.86rem;
       color: var(--muted);
+      margin-bottom: 10px;
       white-space: pre-wrap;
       word-break: break-word;
-      margin-bottom: 8px;
     }
 
-    .item-meta {
-      font-size: 0.78rem;
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .card-date {
+      font-size: 0.74rem;
       color: #64748b;
     }
 
-    .item-actions {
+    .card-btns {
       display: flex;
-      flex-direction: column;
       gap: 6px;
-      shrink: 0;
     }
 
-    .btn-open {
-      background: rgba(14, 165, 233, 0.15);
-      color: var(--primary);
-      padding: 7px 12px;
+    .btn-sm-open {
+      background: rgba(14, 165, 233, 0.18);
+      color: #38bdf8;
       text-decoration: none;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
       font-weight: 600;
-      text-align: center;
     }
 
-    .btn-open:hover {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-del {
-      background: rgba(239, 68, 68, 0.12);
+    .btn-sm-del {
+      background: rgba(239, 68, 68, 0.15);
       color: var(--danger);
-      padding: 7px 12px;
-      font-size: 0.82rem;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 0.8rem;
     }
 
-    .btn-del:hover {
-      background: var(--danger);
-      color: #fff;
+    /* MODAL DE NOVO CARTÃO */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
     }
 
-    .empty {
-      text-align: center;
-      padding: 40px 20px;
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .btn-close {
+      background: transparent;
       color: var(--muted);
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
+      font-size: 1.3rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
+
+  <!-- TELA 1: LOGIN COM E-MAIL E SENHA -->
+  <div id="authScreen">
+    <div class="auth-box">
+      <img src="icone-miter.png" alt="Carlamitertech" onerror="this.style.display='none'" />
+      <h1>Carlamiter<span>tech</span></h1>
+      <p id="authSubtitle">Entre com seu e-mail para acessar seus links e PDFs salvos na nuvem</p>
+
+      <form onsubmit="handleAuth(event)">
+        <div class="field">
+          <label>Seu E-mail</label>
+          <input type="email" id="emailInput" placeholder="seuemail@exemplo.com" required />
+        </div>
+        <div class="field">
+          <label>Sua Senha</label>
+          <input type="password" id="passInput" placeholder="Mínimo 6 caracteres" required minlength="6" />
+        </div>
+        <button type="submit" class="btn-primary" id="authSubmitBtn">Entrar no Cofre</button>
+      </form>
+
+      <div class="auth-toggle">
+        <span id="toggleText">Ainda não tem conta?</span>
+        <a href="#" onclick="toggleAuthMode(event)" id="toggleLink">Criar conta agora</a>
+      </div>
+
+      <div class="status-badge" id="cloudStatus">Modo Nuvem Pronto</div>
+    </div>
+  </div>
+
+  <!-- TELA 2: PAINEL ESTILO TRELLO -->
+  <div id="appScreen">
     <header>
       <div class="brand">
-        <img src="icone-miter.png" alt="Ícone Carlamitertech" onerror="this.style.display='none'" />
+        <img src="icone-miter.png" alt="Logo" onerror="this.style.display='none'" />
         <div>
-          <h1>Carlamiter<span>tech</span></h1>
-          <p>Cofre Pessoal de Links, PDFs e Anotações</p>
+          <h2>Carlamiter<span>tech</span> Cloud</h2>
+          <small id="userEmailDisplay">Conectado</small>
         </div>
       </div>
-      <div class="backup-actions">
-        <button class="btn-outline" onclick="exportarDados()">Exportar Backup</button>
-        <button class="btn-outline" onclick="document.getElementById('importFile').click()">Importar</button>
-        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarDados(event)" />
+
+      <div class="header-actions">
+        <input type="text" id="searchInput" placeholder="Buscar cartão..." oninput="renderBoard()" style="width: 200px; padding: 8px 12px;" />
+        <button class="btn-add" onclick="openModal()">+ Novo Cartão</button>
+        <button class="btn-logout" onclick="logout()">Sair</button>
       </div>
     </header>
 
-    <!-- Formulário de Adição -->
-    <div class="form-card">
-      <div class="tabs">
-        <button type="button" class="tab-btn active" onclick="mudarTipo('link', this)">🔗 Salvar Link</button>
-        <button type="button" class="tab-btn" onclick="mudarTipo('pdf', this)">📄 Referência PDF</button>
-        <button type="button" class="tab-btn" onclick="mudarTipo('nota', this)">📝 Anotação</button>
+    <div class="board">
+      <!-- COLUNA 1: LINKS -->
+      <div class="column">
+        <div class="col-header">
+          <span class="col-title">🔗 Links Salvos</span>
+          <span class="count" id="count-link">0</span>
+        </div>
+        <div class="cards-list" id="col-link"></div>
       </div>
 
-      <form id="itemForm" onsubmit="salvarItem(event)">
-        <div class="field">
-          <label id="lblTitulo">Título do Link</label>
-          <input type="text" id="titulo" placeholder="Ex: Curso de Programação / Documento Importante" required />
+      <!-- COLUNA 2: PDFS -->
+      <div class="column">
+        <div class="col-header">
+          <span class="col-title">📄 Documentos PDF</span>
+          <span class="count" id="count-pdf">0</span>
         </div>
+        <div class="cards-list" id="col-pdf"></div>
+      </div>
 
-        <div class="field" id="campoUrl">
-          <label id="lblUrl">Endereço (URL)</label>
-          <input type="url" id="url" placeholder="https://..." />
+      <!-- COLUNA 3: ANOTAÇÕES -->
+      <div class="column">
+        <div class="col-header">
+          <span class="col-title">📝 Anotações & Pastas</span>
+          <span class="count" id="count-nota">0</span>
         </div>
-
-        <div class="field" id="campoPdf" style="display:none">
-          <label>Selecionar arquivo PDF do aparelho (para registrar nome e tamanho) ou cole o link na nuvem acima</label>
-          <input type="file" id="arquivoPdf" accept="application/pdf" onchange="preencherDadosPdf(event)" />
-        </div>
-
-        <div class="field">
-          <label>Observações / Detalhes (Opcional)</label>
-          <textarea id="descricao" placeholder="Escreva anotações, página onde parou ou detalhes importantes..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-primary">+ Salvar no Cofre</button>
-      </form>
-    </div>
-
-    <!-- Busca e Filtros -->
-    <div class="toolbar">
-      <input type="text" id="busca" placeholder="Pesquisar por título ou anotação..." oninput="renderizar()" />
-      <div class="filter-pills">
-        <button class="pill active" onclick="filtrar('todos', this)">Todos</button>
-        <button class="pill" onclick="filtrar('link', this)">Links</button>
-        <button class="pill" onclick="filtrar('pdf', this)">PDFs</button>
-        <button class="pill" onclick="filtrar('nota', this)">Notas</button>
+        <div class="cards-list" id="col-nota"></div>
       </div>
     </div>
-
-    <!-- Lista -->
-    <div id="lista" class="items-grid"></div>
   </div>
 
-  <script>
-    const STORAGE_KEY = 'carlamitertech_cofre_v1';
-    let itens = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    let tipoAtual = 'link';
-    let filtroAtual = 'todos';
+  <!-- MODAL PARA CRIAR CARTÃO -->
+  <div class="modal-overlay" id="cardModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Adicionar ao Quadro</h3>
+        <button class="btn-close" onclick="closeModal()">&times;</button>
+      </div>
+      <form onsubmit="addCard(event)">
+        <div class="field">
+          <label>Coluna (Categoria)</label>
+          <select id="cardType" onchange="toggleModalFields()">
+            <option value="link">🔗 Links Salvos</option>
+            <option value="pdf">📄 Documentos PDF</option>
+            <option value="nota">📝 Anotações & Pastas</option>
+          </select>
+        </div>
 
-    function mudarTipo(tipo, btn) {
-      tipoAtual = tipo;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+        <div class="field">
+          <label>Título do Cartão</label>
+          <input type="text" id="cardTitle" placeholder="Ex: Apostila Completa / Site Oficial" required />
+        </div>
 
-      const campoUrl = document.getElementById('campoUrl');
-      const campoPdf = document.getElementById('campoPdf');
-      const lblTitulo = document.getElementById('lblTitulo');
-      const lblUrl = document.getElementById('lblUrl');
-      const inputUrl = document.getElementById('url');
+        <div class="field" id="modalUrlField">
+          <label id="modalUrlLabel">Link (URL ou link do PDF no Google Drive/OneDrive)</label>
+          <input type="url" id="cardUrl" placeholder="https://..." />
+        </div>
 
-      if (tipo === 'link') {
-        lblTitulo.textContent = 'Título do Link';
-        lblUrl.textContent = 'Endereço (URL)';
-        inputUrl.placeholder = 'https://...';
-        campoUrl.style.display = 'block';
-        campoPdf.style.display = 'none';
-      } else if (tipo === 'pdf') {
-        lblTitulo.textContent = 'Nome do Documento PDF';
-        lblUrl.textContent = 'Link do PDF na Nuvem (Google Drive / OneDrive - Opcional)';
-        inputUrl.placeholder = 'https://drive.google.com/...';
-        campoUrl.style.display = 'block';
-        campoPdf.style.display = 'block';
-      } else {
-        lblTitulo.textContent = 'Título da Anotação';
-        campoUrl.style.display = 'none';
-        campoPdf.style.display = 'none';
-      }
-    }
+        <div class="field" id="modalPdfField" style="display:none;">
+          <label>Ou anexe um PDF pequeno (até 700 KB) direto no cartão:</label>
+          <input type="file" id="cardFile" accept="application/pdf" onchange="handlePdfSelect(event)" />
+        </div>
 
-    function preencherDadosPdf(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const tituloInput = document.getElementById('titulo');
-      const descInput = document.getElementById('descricao');
-      if (!tituloInput.value) {
-        tituloInput.value = file.name.replace(/\.pdf$/i, '');
-      }
-      const tamanhoMB = (file.size / (1024 * 1024)).toFixed(2);
-      const infoArquivo = `Arquivo local: ${file.name} (${tamanhoMB} MB)`;
-      descInput.value = descInput.value ? `${infoArquivo}\n${descInput.value}` : infoArquivo;
-    }
+        <div class="field">
+          <label>Descrição / Detalhes</label>
+          <textarea id="cardDesc" rows="3" placeholder="Anotações importantes sobre este arquivo..."></textarea>
+        </div>
 
-    function salvarItem(e) {
-      e.preventDefault();
-      const titulo = document.getElementById('titulo').value.trim();
-      const url = document.getElementById('url').value.trim();
-      const descricao = document.getElementById('descricao').value.trim();
+        <button type="submit" class="btn-primary">Salvar na Nuvem</button>
+      </form>
+    </div>
+  </div>
 
-      if (!titulo) return;
+  <!-- SDK DO FIREBASE PARA SINCRONIZAÇÃO NA NUVEM -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, query, where, onSnapshot, deleteDoc, doc, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-      const novoItem = {
-        id: Date.now(),
-        tipo: tipoAtual,
-        titulo,
-        url: tipoAtual !== 'nota' ? url : '',
-        descricao,
-        data: new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
-      };
+    // =========================================================================
+    // COLE AQUI AS CHAVES DO SEU PROJETO FIREBASE (GRATUITO EM console.firebase.google.com)
+    // Enquanto não colar, o app funciona em modo local automático no seu navegador!
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "COLE_SUA_API_KEY_AQUI",
+      authDomain: "SEU_PROJETO.firebaseapp.com",
+      projectId: "SEU_PROJETO_ID",
+      storageBucket: "SEU_PROJETO.appspot.com",
+      messagingSenderId: "00000000000",
+      appId: "1:00000000000:web:0000000000"
+    };
 
-      itens.unshift(novoItem);
-      persistir();
-      e.target.reset();
-      renderizar();
-    }
+    const isFirebaseConfigured = firebaseConfig.apiKey !== "COLE_SUA_API_KEY_AQUI";
+    let auth, db;
+    let currentUser = null;
+    let isRegisterMode = false;
+    let cards = [];
+    let pdfBase64Temp = "";
 
-    function excluirItem(id) {
-      if (!confirm('Deseja realmente remover este item?')) return;
-      itens = itens.filter(item => item.id !== id);
-      persistir();
-      renderizar();
-    }
+    if (isFirebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      document.getElementById("cloudStatus").textContent = "🟢 Sincronização em Nuvem Ativa";
 
-    function persistir() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(itens));
-    }
-
-    function filtrar(categoria, btn) {
-      filtroAtual = categoria;
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      renderizar();
-    }
-
-    function renderizar() {
-      const lista = document.getElementById('lista');
-      const termo = document.getElementById('busca').value.toLowerCase();
-
-      const filtrados = itens.filter(item => {
-        const bateCategoria = filtroAtual === 'todos' || item.tipo === filtroAtual;
-        const bateTexto = item.titulo.toLowerCase().includes(termo) || item.descricao.toLowerCase().includes(termo);
-        return bateCategoria && bateTexto;
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          currentUser = user;
+          showApp(user.email);
+          listenCloudCards(user.uid);
+        } else {
+          currentUser = null;
+          showAuth();
+        }
       });
+    } else {
+      document.getElementById("cloudStatus").textContent = "🟡 Modo Local (Configure o Firebase no código para sincronizar entre aparelhos)";
+      const savedUser = localStorage.getItem("carlamiter_demo_user");
+      if (savedUser) {
+        currentUser = { uid: savedUser, email: savedUser };
+        showApp(savedUser);
+        loadLocalCards();
+      }
+    }
 
-      if (filtrados.length === 0) {
-        lista.innerHTML = `<div class="empty">Nenhum item encontrado. Adicione seu primeiro link, PDF ou anotação acima!</div>`;
+    window.toggleAuthMode = (e) => {
+      e.preventDefault();
+      isRegisterMode = !isRegisterMode;
+      document.getElementById("authSubmitBtn").textContent = isRegisterMode ? "Criar Minha Conta" : "Entrar no Cofre";
+      document.getElementById("toggleText").textContent = isRegisterMode ? "Já possui conta?" : "Ainda não tem conta?";
+      document.getElementById("toggleLink").textContent = isRegisterMode ? "Fazer login" : "Criar conta agora";
+    };
+
+    window.handleAuth = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("emailInput").value.trim();
+      const pass = document.getElementById("passInput").value;
+
+      if (!isFirebaseConfigured) {
+        localStorage.setItem("carlamiter_demo_user", email);
+        currentUser = { uid: email, email: email };
+        showApp(email);
+        loadLocalCards();
         return;
       }
 
-      lista.innerHTML = filtrados.map(item => {
-        const badgeClass = item.tipo === 'link' ? 'badge-link' : item.tipo === 'pdf' ? 'badge-pdf' : 'badge-nota';
-        const badgeNome = item.tipo === 'link' ? 'Link' : item.tipo === 'pdf' ? 'PDF' : 'Anotação';
-        const botaoAbrir = item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-open">Abrir ↗</a>` : '';
+      try {
+        if (isRegisterMode) {
+          await createUserWithEmailAndPassword(auth, email, pass);
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+        }
+      } catch (err) {
+        alert("Erro ao acessar conta: " + err.message);
+      }
+    };
 
-        return `
-          <div class="item-card">
-            <div>
-              <span class="badge ${badgeClass}">${badgeNome}</span>
-              <div class="item-title">${escaparHtml(item.titulo)}</div>
-              ${item.descricao ? `<div class="item-desc">${escaparHtml(item.descricao)}</div>` : ''}
-              <div class="item-meta">Salvo em ${item.data}</div>
-            </div>
-            <div class="item-actions">
-              ${botaoAbrir}
-              <button class="btn-del" onclick="excluirItem(${item.id})">Excluir</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+    window.logout = async () => {
+      if (isFirebaseConfigured) {
+        await signOut(auth);
+      } else {
+        localStorage.removeItem("carlamiter_demo_user");
+        showAuth();
+      }
+    };
+
+    function showApp(email) {
+      document.getElementById("authScreen").style.display = "none";
+      document.getElementById("appScreen").style.display = "block";
+      document.getElementById("userEmailDisplay").textContent = "Conta: " + email;
     }
 
-    function escaparHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    function showAuth() {
+      document.getElementById("authScreen").style.display = "flex";
+      document.getElementById("appScreen").style.display = "none";
     }
 
-    function exportarDados() {
-      const blob = new Blob([JSON.stringify(itens, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'backup-carlamitertech.json';
-      a.click();
+    function listenCloudCards(uid) {
+      const q = query(collection(db, "cartoes"), where("uid", "==", uid));
+      onSnapshot(q, (snapshot) => {
+        cards = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        cards.sort((a, b) => b.createdAt - a.createdAt);
+        renderBoard();
+      });
     }
 
-    function importarDados(event) {
-      const file = event.target.files[0];
+    function loadLocalCards() {
+      cards = JSON.parse(localStorage.getItem("carlamiter_cards_" + currentUser.uid) || "[]");
+      renderBoard();
+    }
+
+    window.openModal = () => {
+      pdfBase64Temp = "";
+      document.getElementById("cardModal").style.display = "flex";
+    };
+
+    window.closeModal = () => {
+      document.getElementById("cardModal").style.display = "none";
+    };
+
+    window.toggleModalFields = () => {
+      const type = document.getElementById("cardType").value;
+      document.getElementById("modalUrlField").style.display = type === "nota" ? "none" : "block";
+      document.getElementById("modalPdfField").style.display = type === "pdf" ? "block" : "none";
+    };
+
+    window.handlePdfSelect = (e) => {
+      const file = e.target.files[0];
       if (!file) return;
+      if (file.size > 700 * 1024) {
+        alert("Para PDFs maiores que 700 KB, envie o arquivo para o seu Google Drive ou OneDrive e cole o link no campo acima (assim você tem espaço infinito sem pesar o app!).");
+        e.target.value = "";
+        return;
+      }
       const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          const dados = JSON.parse(e.target.result);
-          if (Array.isArray(dados)) {
-            itens = dados;
-            persistir();
-            renderizar();
-            alert('Backup restaurado com sucesso!');
-          }
-        } catch {
-          alert('Arquivo inválido.');
+      reader.onload = () => {
+        pdfBase64Temp = reader.result;
+        if (!document.getElementById("cardTitle").value) {
+          document.getElementById("cardTitle").value = file.name;
         }
       };
-      reader.readAsText(file);
-    }
+      reader.readAsDataURL(file);
+    };
 
-    renderizar();
+    window.addCard = async (e) => {
+      e.preventDefault();
+      const type = document.getElementById("cardType").value;
+      const title = document.getElementById("cardTitle").value.trim();
+      const url = document.getElementById("cardUrl").value.trim();
+      const desc = document.getElementById("cardDesc").value.trim();
+
+      const newCard = {
+        uid: currentUser.uid,
+        type,
+        title,
+        url: pdfBase64Temp || url,
+        desc,
+        dateStr: new Date().toLocaleDateString("pt-BR"),
+        createdAt: Date.now()
+      };
+
+      if (isFirebaseConfigured) {
+        await addDoc(collection(db, "cartoes"), newCard);
+      } else {
+        newCard.id = String(Date.now());
+        cards.unshift(newCard);
+        localStorage.setItem("carlamiter_cards_" + currentUser.uid, JSON.stringify(cards));
+        renderBoard();
+      }
+
+      e.target.reset();
+      toggleModalFields();
+      closeModal();
+    };
+
+    window.removeCard = async (id) => {
+      if (!confirm("Remover este cartão?")) return;
+      if (isFirebaseConfigured) {
+        await deleteDoc(doc(db, "cartoes", id));
+      } else {
+        cards = cards.filter(c => c.id !== id);
+        localStorage.setItem("carlamiter_cards_" + currentUser.uid, JSON.stringify(cards));
+        renderBoard();
+      }
+    };
+
+    window.renderBoard = () => {
+      const term = document.getElementById("searchInput").value.toLowerCase();
+      const cols = { link: [], pdf: [], nota: [] };
+
+      cards.forEach(c => {
+        if (c.title.toLowerCase().includes(term) || (c.desc && c.desc.toLowerCase().includes(term))) {
+          if (cols[c.type]) cols[c.type].push(c);
+        }
+      });
+
+      ["link", "pdf", "nota"].forEach(type => {
+        document.getElementById("count-" + type).textContent = cols[type].length;
+        const container = document.getElementById("col-" + type);
+        container.innerHTML = cols[type].map(c => {
+          const openBtn = c.url
+            ? `<a href="${c.url}" download="${c.type === 'pdf' && c.url.startsWith('data:') ? c.title : ''}" target="_blank" class="btn-sm-open">Abrir ↗</a>`
+            : "";
+          return `
+            <div class="card">
+              <div class="card-title">${escapeHtml(c.title)}</div>
+              ${c.desc ? `<div class="card-desc">${escapeHtml(c.desc)}</div>` : ""}
+              <div class="card-footer">
+                <span class="card-date">${c.dateStr || ""}</span>
+                <div class="card-btns">
+                  ${openBtn}
+                  <button class="btn-sm-del" onclick="removeCard('${c.id}')">Excluir</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+    };
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
   </script>
 </body>
 </html>
+
